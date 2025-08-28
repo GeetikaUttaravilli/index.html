@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    form {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      width: 450px;
+      max-width: 95%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #444;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    input[type="radio"], input[type="checkbox"], input[type="range"] {
+      width: auto;
+      margin-right: 5px;
+    }
+    .form-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .submit-btn {
+      background: #28a745;
+      color: white;
+    }
+    .submit-btn:hover {
+      background: #218838;
+    }
+    .reset-btn {
+      background: #dc3545;
+      color: white;
+    }
+    .reset-btn:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <form id="registrationForm" method="POST" action="http://localhost:5000/submit">
+    <h2>Student Registration</h2>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Min 6 characters" required minlength="6">
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob" name="dob" required>
+
+    <label for="time">Preferred Study Time</label>
+    <input type="time" id="time" name="time">
+
+    <label>Gender</label>
+    <input type="radio" name="gender" value="Male" required> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other
+
+    <label for="course">Course</label>
+    <select id="course" name="course" required>
+      <option value="">--Select--</option>
+      <option value="Computer Science">Computer Science</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Mechanical">Mechanical</option>
+    </select>
+
+    <label for="skills">Skills (Select multiple)</label>
+    <select id="skills" name="skills" multiple>
+      <option value="C">C</option>
+      <option value="C++">C++</option>
+      <option value="Java">Java</option>
+      <option value="Python">Python</option>
+    </select>
+
+    <label for="range">Programming Proficiency (1-10)</label>
+    <input type="range" id="range" name="range" min="1" max="10">
+
+    <label for="address">Address</label>
+    <textarea id="address" name="address" rows="3" placeholder="Enter your address"></textarea>
+
+    <label>
+      <input type="checkbox" id="agree" name="agree" required> I agree to the terms
+    </label>
+
+    <div class="form-buttons">
+      <button type="submit" class="submit-btn">Register</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </div>
+  </form>
+
+  <script src="validate.js"></script>
+</body>
+</html>
